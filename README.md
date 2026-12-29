@@ -43,15 +43,15 @@ QUERY (each question)                                             │
 1. Embed the question with the same model.
 2. Retrieve the top 4 chunks (optionally filtered by guide).
 3. Build the prompt: a system prompt with the rules, the chunks tagged with an id and their source, and the question last.
-4. Claude (`claude-opus-5-6`, low effort) answers using only the chunks. It cites `[n]` after each sentence and ends with a Sources list. If the chunks don't contain the answer, it replies with one fixed sentence, which makes refusals easy to count. If they answer only part of the question, it says which part is missing.
+4. Claude Haiku 5.5 (`claude-haiku-5-5`, low effort) answers using only the chunks. It cites `[n]` after each sentence and ends with a Sources list. If the chunks don't contain the answer, it replies with one fixed sentence, which makes refusals easy to count. If they answer only part of the question, it says which part is missing.
 
 ## How to run
 
-1. Open the notebook in Google Colab and pick a GPU runtime (Runtime > Change runtime type > T4 GPU). Embedding the 300 chunks takes seconds on a GPU and about 4.5 minutes on a CPU.
+1. Open `rag_sql_server_guides.ipynb` in Google Colab and pick a GPU runtime (Runtime > Change runtime type > T4 GPU). Embedding the 300 chunks takes seconds on a GPU and about 4.5 minutes on a CPU.
 2. Add your Anthropic API key in Colab Secrets (the key icon on the left) with the name `ANTHROPIC_API_KEY`, and turn on notebook access. Never paste the key into a cell.
 3. Run the cells in order: setup and chunking, embed and store, prompt template, search and answer, evaluation.
 
-Packages: `chromadb`, `sentence-transformers`, `anthropic`, `pandas`. The Chroma database lives in the Colab session, so it has to be rebuilt in each new session. Each question costs roughly one to three US cents in API usage.
+Packages: `chromadb`, `sentence-transformers`, `anthropic`, `pandas`. The Chroma database lives in the Colab session, so it has to be rebuilt in each new session. With Claude Haiku 5.5, each question costs well under one US cent in API usage.
 
 ## Results
 
